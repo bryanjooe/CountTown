@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bxq3reu6p6rxo"]
+
+[ext_resource type="Script" uid="uid://k27gkyond6mv" path="res://scripts/battery.gd" id="1_8cdsi"]
+[ext_resource type="Texture2D" uid="uid://d0t2j8e641hmy" path="res://assets/Turrets/Test.png" id="1_ged15"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1rwjr"]
+radius = 6.0827627
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cdsi"]
+atlas = ExtResource("1_ged15")
+region = Rect2(33, 0, 32, 32)
+
+[node name="Battery" type="CharacterBody2D" unique_id=1119802546 groups=["bullet"]]
+script = ExtResource("1_8cdsi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1609455510]
+shape = SubResource("CircleShape2D_1rwjr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316918586]
+texture = SubResource("AtlasTexture_8cdsi")
