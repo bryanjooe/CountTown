@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://1c788cja7ake" path="res://assets/digital.png" id="1_p3th8"]
 [ext_resource type="Script" uid="uid://4be4iew7lw71" path="res://scripts/clockMovement.gd" id="1_ruixj"]
+[ext_resource type="PackedScene" uid="uid://gs84a1sicp04" path="res://scenes/explosion.tscn" id="2_614mv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5juxy"]
 atlas = ExtResource("1_p3th8")
@@ -91,8 +92,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(32, 15)
 
+[sub_resource type="Animation" id="Animation_614mv"]
+resource_name = "rewind"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ddco"]
+_data = {
+&"rewind": SubResource("Animation_614mv")
+}
+
 [node name="DigitalClock" type="PathFollow2D" unique_id=137417913]
 script = ExtResource("1_ruixj")
+explosionscene = ExtResource("2_614mv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=998926062]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
@@ -104,9 +114,14 @@ speed_scale = 0.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1409079018]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Timer" type="Timer" parent="." unique_id=670371093]
 wait_time = 10.0
 autostart = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=470841499]
+libraries/ = SubResource("AnimationLibrary_2ddco")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

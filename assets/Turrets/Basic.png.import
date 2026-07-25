@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0t2j8e641hmy"
-path="res://.godot/imported/Test.png-77ef3833438aae0cd03a46172e267781.ctex"
+uid="uid://4m4e3ltmhfam"
+path="res://.godot/imported/Basic.png-3dc40d38ce55e25628d9720e61bf1ca9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Turrets/Test.png"
-dest_files=["res://.godot/imported/Test.png-77ef3833438aae0cd03a46172e267781.ctex"]
+source_file="res://assets/Turrets/Basic.png"
+dest_files=["res://.godot/imported/Basic.png-3dc40d38ce55e25628d9720e61bf1ca9.ctex"]
 
 [params]
 
