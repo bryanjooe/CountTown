@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://djynauus2xy5m" path="res://scenes/levels/level2.tscn" id="5_g7tkf"]
 [ext_resource type="PackedScene" uid="uid://bghkcxvwtqgli" path="res://scenes/turrets/plasma.tscn" id="5_plydf"]
 [ext_resource type="PackedScene" uid="uid://dtjg0f1fmvbq8" path="res://scenes/crack.tscn" id="6_ps2vj"]
+[ext_resource type="PackedScene" uid="uid://n3eumujw65q6" path="res://scenes/clocks/clock.tscn" id="7_gvm5i"]
+[ext_resource type="PackedScene" uid="uid://6nqtut5whwlf" path="res://scenes/clocks/alarm.tscn" id="8_jrfo0"]
 [ext_resource type="PackedScene" uid="uid://cj8blsdbgb5uo" path="res://scenes/turrets/heat.tscn" id="8_nkeig"]
 [ext_resource type="Script" uid="uid://c4lxqq1fu8yra" path="res://scripts/uimanager.gd" id="9_jprdt"]
 [ext_resource type="PackedScene" uid="uid://bxuco4xghohkd" path="res://scenes/turrets/spread.tscn" id="10_1xax6"]
@@ -666,7 +668,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 curve = SubResource("Curve2D_gubc5")
 script = ExtResource("2_1seuy")
 next_level_scene = ExtResource("5_g7tkf")
-available_scenes = Array[PackedScene]([ExtResource("3_2r1tl")])
+available_scenes = Array[PackedScene]([ExtResource("3_2r1tl"), ExtResource("7_gvm5i"), ExtResource("8_jrfo0")])
 spawn_sequence = Array[ExtResource("5_5ntmo")]([SubResource("Resource_nfihu"), SubResource("Resource_lgguw"), SubResource("Resource_nkeig")])
 
 [node name="Turrets" type="Node2D" parent="." unique_id=254760210 node_paths=PackedStringArray("turret_buttons")]

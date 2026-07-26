@@ -1,7 +1,7 @@
 class_name SpawnStep
 extends Resource
 
-@export_enum("Digital Clock", "Clock", "Scene 2", "Scene 3", "Scene 4") var scene_index: int = 0
+@export_enum("Digital Clock", "Clock", "Sand", "Alarm", "Scene 4") var scene_index: int = 0
 
 @export_group("Burst / Repeat Settings")
 @export_range(1, 50, 1) var count: int = 1

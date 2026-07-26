@@ -134,7 +134,10 @@ atlas = ExtResource("1_p3th8")
 region = Rect2(0, 32, 32, 32)
 
 [node name="DigitalClock" type="PathFollow2D" unique_id=137417913]
+rotates = false
+loop = false
 script = ExtResource("1_ruixj")
+moneyMultiplier = 3
 explosion_scene = ExtResource("2_614mv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=998926062]

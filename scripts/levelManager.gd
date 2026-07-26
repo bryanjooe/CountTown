@@ -11,12 +11,25 @@ func _process(delta: float) -> void:
 	pass
 
 
-func spawnCrack(point:Vector2):
+func spawnCrack(point: Vector2):
 	var tile_coords = $Crack.local_to_map($Crack.to_local(point))
 	
+	# 1. Check if a tile exists at this coordinate
 	if $Crack.get_cell_source_id(tile_coords) != -1:
-		return
+		
+		# 2. Look for the instanced scene node at these tile coordinates
+		for child in $Crack.get_children():
+			var child_coords = $Crack.local_to_map(child.position)
+			
+			if child_coords == tile_coords:
+				# Check if it has a destroy function and call it
+				if child.has_method("destroy"):
+					child.destroy()
+				else:
+					child.queue_free() # Fallback if no destroy method exists
+				break
 	
+	# 3. Spawn/place the new cell
 	$Crack.set_cell(
 		tile_coords,
 		0,

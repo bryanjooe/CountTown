@@ -38,11 +38,14 @@ func reset_timer(time: float = -1.0) -> void:
 		_on_timer_timeout()
 
 func reachedEnd() -> void:
-	Global.addMoney(timeRemaining*moneyMultiplier)
+	var base_earned = timeRemaining * moneyMultiplier
+	var weight = 1.0 + (1.0 / (timeRemaining + 1.0))
+	var max_multiplier_cap = 10
+	var weighted_bonus = min(weight, max_multiplier_cap)
+	Global.addMoney(base_earned * weighted_bonus)
 	queue_free()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	
 	if body.is_in_group("bullet"):
 		var damage: float = body.get("damage") if "damage" in body else 0.0
 		if body.isFollow:
