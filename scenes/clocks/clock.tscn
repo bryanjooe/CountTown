@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://n3eumujw65q6"]
+
+[ext_resource type="Script" uid="uid://4be4iew7lw71" path="res://scripts/clockMovement.gd" id="1_kn4i2"]
+[ext_resource type="PackedScene" uid="uid://gs84a1sicp04" path="res://scenes/explosion.tscn" id="2_g7olw"]
+[ext_resource type="Texture2D" uid="uid://d3211mo67lel6" path="res://assets/clocks/clock.png" id="3_kn4i2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7olw"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3nl8"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odgtx"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uelq"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhm0b"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tby8v"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48e4x"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11740"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm035"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7olw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3nl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odgtx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uelq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhm0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tby8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48e4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11740")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm035")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 15)
+
+[sub_resource type="Animation" id="Animation_2ddco"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitOverlay:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_614mv"]
+resource_name = "rewind"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitOverlay:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ddco"]
+_data = {
+&"RESET": SubResource("Animation_2ddco"),
+&"rewind": SubResource("Animation_614mv")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grcct"]
+atlas = ExtResource("3_kn4i2")
+region = Rect2(0, 32, 32, 32)
+
+[node name="Clock" type="PathFollow2D" unique_id=137417913]
+script = ExtResource("1_kn4i2")
+moneyMultiplier = 3
+count_down_time = 8.0
+explosion_scene = ExtResource("2_g7olw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=998926062]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+speed_scale = 0.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=590021976 groups=["clock"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1409079018]
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=670371093]
+wait_time = 10.0
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=470841499]
+libraries/ = SubResource("AnimationLibrary_2ddco")
+
+[node name="HitOverlay" type="Sprite2D" parent="." unique_id=757314898]
+texture = SubResource("AtlasTexture_grcct")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

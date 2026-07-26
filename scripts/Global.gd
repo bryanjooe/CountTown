@@ -12,3 +12,6 @@ func _process(delta: float) -> void:
 
 func addMoney(amount: int):
 	money += amount
+
+func removeMoney(amount: int):
+	money -= amount

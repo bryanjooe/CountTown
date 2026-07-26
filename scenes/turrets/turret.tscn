@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://cgpii78kd1x7k"]
 
-[ext_resource type="Script" uid="uid://cbv1mu84e7fao" path="res://scripts/turret.gd" id="1_1rwjr"]
-[ext_resource type="PackedScene" uid="uid://bxq3reu6p6rxo" path="res://scenes/bullets/battery.tscn" id="2_v0ro4"]
-[ext_resource type="Texture2D" uid="uid://4m4e3ltmhfam" path="res://assets/Turrets/Basic.png" id="3_v0ro4"]
+[ext_resource type="Script" uid="uid://hwny1n2h171x" path="res://scripts/turrets/closestTurret.gd.gd" id="1_jtgif"]
+[ext_resource type="Texture2D" uid="uid://4m4e3ltmhfam" path="res://assets/turrets/Basic.png" id="3_v0ro4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 150.0
 
 [node name="Turret" type="Node2D" unique_id=1472355877]
-script = ExtResource("1_1rwjr")
-bulletscene = ExtResource("2_v0ro4")
+script = ExtResource("1_jtgif")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1316814525]
 

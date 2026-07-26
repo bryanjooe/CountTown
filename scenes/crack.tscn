@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dtjg0f1fmvbq8"]
+
+[ext_resource type="Script" uid="uid://c2rngcvjqxyev" path="res://scripts/crack.gd" id="1_elxik"]
+[ext_resource type="Texture2D" uid="uid://cauhq1yr6aprk" path="res://assets/crack.png" id="1_yn26b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_elxik"]
+atlas = ExtResource("1_yn26b")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gd2i"]
+atlas = ExtResource("1_yn26b")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xg7p5"]
+atlas = ExtResource("1_yn26b")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8tku"]
+atlas = ExtResource("1_yn26b")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8v03"]
+atlas = ExtResource("1_yn26b")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_elxik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gd2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xg7p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8tku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8v03")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=828533353 groups=["crack"]]
+script = ExtResource("1_elxik")
+metadata/slowAmount = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1861902561]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1644956772]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame = 4
+frame_progress = 1.0

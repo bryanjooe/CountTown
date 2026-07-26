@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0lsq2qjump40"
-path="res://.godot/imported/Plasma.png-4acfa4151e26dfa3168cca3f7427ddec.ctex"
+path="res://.godot/imported/Plasma.png-286351104e1f7af85575b2aa3d6b645a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Turrets/Plasma.png"
-dest_files=["res://.godot/imported/Plasma.png-4acfa4151e26dfa3168cca3f7427ddec.ctex"]
+source_file="res://assets/turrets/Plasma.png"
+dest_files=["res://.godot/imported/Plasma.png-286351104e1f7af85575b2aa3d6b645a.ctex"]
 
 [params]
 

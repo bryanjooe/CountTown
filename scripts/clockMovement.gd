@@ -1,43 +1,81 @@
 extends PathFollow2D
 
-@export var speed = 25
-@export var countDownTime = 10
+@export var moneyMultiplier: int = 2
+@export var speed: float = 25.0
+@export var minSpeed: float = 5.0
+@export var maxSpeed: float = 50.0
+@export var count_down_time: float = 10.0
+@export var explosion_scene: PackedScene
 
-@export var explosionscene:PackedScene
+var timeRemaining: float = 0.0
+var slowAmount = 0
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var timer: Timer = $Timer
 
 func _ready() -> void:
-	pass
+	reset_timer()
 
 func _process(delta: float) -> void:
-	progress += speed*delta
+	progress += clamp(speed-slowAmount,minSpeed,maxSpeed) * delta
+	timeRemaining = timer.time_left
 	
-	$AnimatedSprite2D.frame = $Timer.time_left+1
+	if sprite.sprite_frames:
+		sprite.frame = int(timeRemaining)+1
 
-func addTime(time=0):
-	resetTimer(clamp($Timer.time_left+time,0,countDownTime))
+func add_time(amount: float) -> void:
+	var new_time: float = clamp(timeRemaining + amount, 0.0, count_down_time)
+	reset_timer(new_time)
 
-func resetTimer(time = null):
-	if time:
-		$Timer.wait_time = time
+func reset_timer(time: float = -1.0) -> void:
+	var target_time: float = time if time >= 0.0 else count_down_time
+	timeRemaining = target_time
+	$AnimationPlayer.play("rewind")
+	
+	if target_time > 0.0:
+		timer.start(target_time)
 	else:
-		$Timer.wait_time = countDownTime
-	$Timer.start()
+		_on_timer_timeout()
 
-func reachedEnd():
-	Global.addMoney($Timer.time_left)
+func reachedEnd() -> void:
+	Global.addMoney(timeRemaining*moneyMultiplier)
 	queue_free()
-	pass
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	
 	if body.is_in_group("bullet"):
-		addTime(body.damage)
-		body.queue_free()
-		
+		var damage: float = body.get("damage") if "damage" in body else 0.0
+		if body.isFollow:
+			if body.target == $Area2D:
+				add_time(damage)
+				body.queue_free()
+		else:
+			add_time(damage)
+			body.queue_free()
 
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	
+	pass # Replace with function body.
 
 func _on_timer_timeout() -> void:
-	var explosion = explosionscene.instantiate()
-	explosion.global_position = global_position
-	get_tree().root.add_child(explosion)
+	timeRemaining = 0.0
+	if explosion_scene:
+		var explosion: Node2D = explosion_scene.instantiate() as Node2D
+		explosion.global_position = global_position
+		get_tree().current_scene.add_child(explosion)
+	
+	get_parent().spawnCrack(global_position)
 	queue_free()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("crack"):
+		slowAmount += area.get_meta("slowAmount")
+		print(slowAmount)
 	pass
+
+
+func _on_area_2d_area_exited(area: Area2D) -> void:
+	if area.is_in_group("crack"):
+		slowAmount -= area.get_meta("slowAmount")
+	pass # Replace with function body.

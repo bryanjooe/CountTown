@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dkmhvu4l1xowe"]
+
+[ext_resource type="Script" uid="uid://k27gkyond6mv" path="res://scripts/bullet.gd" id="1_gy5dw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufait"]
+size = Vector2(8, 4)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_82ma8"]
+load_path = "res://.godot/imported/battery.png-0291d92f3cb8a965d4b9647e0eab9582.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy5dw"]
+atlas = SubResource("CompressedTexture2D_82ma8")
+region = Rect2(64, 0, 32, 32)
+
+[node name="Pellet" type="CharacterBody2D" unique_id=1119802546 groups=["bullet"]]
+script = ExtResource("1_gy5dw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1609455510]
+shape = SubResource("RectangleShape2D_ufait")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316918586]
+position = Vector2(1.025, 0.5)
+texture = SubResource("AtlasTexture_gy5dw")

@@ -13,6 +13,8 @@ extends Node2D
 var selected_turret_scene_id: int = -1
 var selected_turret_price: int = -1
 
+var mouseplayable = false
+
 func _ready() -> void:
 	for button in turret_buttons:
 		if button and button.has_meta("scene_id"):
@@ -52,7 +54,7 @@ func is_mouse_over_terrain_set(terrain_set_id: Array[int]) -> bool:
 	var tile_coords = ground_layer.local_to_map(ground_layer.to_local(global_mouse_pos))
 	
 	var tile_data: TileData = ground_layer.get_cell_tile_data(tile_coords)
-	return tile_data != null and tile_data.terrain_set in terrain_set_id
+	return tile_data != null and tile_data.terrain_set in terrain_set_id and mouseplayable
 
 func place_turret() -> void:
 	var global_mouse_pos = get_global_mouse_position()
@@ -91,3 +93,13 @@ func place_ghost() -> void:
 	if ghost_turret_layer.get_child_count() > 0:
 		var ghost_node = ghost_turret_layer.get_child(ghost_turret_layer.get_child_count() - 1)
 		ghost_node.isactive = false
+
+
+func _on_playable_mouse_entered() -> void:
+	mouseplayable = true
+	pass
+
+
+func _on_playable_mouse_exited() -> void:
+	mouseplayable = false
+	pass

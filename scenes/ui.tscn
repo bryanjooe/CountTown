@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://c4j74ot1f8dn7"]
+
+[ext_resource type="Script" uid="uid://c4lxqq1fu8yra" path="res://scripts/uimanager.gd" id="1_wm3ai"]
+[ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="2_8dubc"]
+[ext_resource type="Texture2D" uid="uid://h7kmjv1b3h3w" path="res://assets/turrets/heat.png" id="3_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="4_ktti3"]
+[ext_resource type="Texture2D" uid="uid://ckejs1e3ne0i5" path="res://assets/forwardButton.png" id="5_8dubc"]
+[ext_resource type="Texture2D" uid="uid://dk0us3wimckx" path="res://assets/coin.png" id="5_cgfq5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plydf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.18039216, 0.19215687, 0.25882354, 0.43529412)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ntmo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.18039216, 0.19215687, 0.25882354, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="InputEventKey" id="InputEventKey_nfihu"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_g4v7s"]
+events = [SubResource("InputEventKey_nfihu")]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rt2n2"]
+load_path = "res://.godot/imported/Plasma.png-4acfa4151e26dfa3168cca3f7427ddec.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c16ls"]
+atlas = SubResource("CompressedTexture2D_rt2n2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="InputEventKey" id="InputEventKey_lgguw"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_57qmd"]
+events = [SubResource("InputEventKey_lgguw")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgguw"]
+atlas = ExtResource("3_p7vwb")
+region = Rect2(130, -1, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7vwb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.24211606, 0.25772372, 0.3396396, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+
+[node name="UI" type="CanvasLayer" unique_id=426023260]
+script = ExtResource("1_wm3ai")
+
+[node name="TurretSelector" type="Control" parent="." unique_id=2025989107]
+layout_mode = 3
+anchor_top = 0.88900006
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -0.040008545
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TurretSelector" unique_id=638917284]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlasmaButton" type="Button" parent="TurretSelector/HBoxContainer" unique_id=1698731959]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_plydf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ntmo")
+shortcut = SubResource("Shortcut_g4v7s")
+icon = SubResource("AtlasTexture_c16ls")
+metadata/scene_id = 1
+metadata/price = 40
+
+[node name="Label" type="Label" parent="TurretSelector/HBoxContainer/PlasmaButton" unique_id=776965033]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 39.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_font_sizes/font_size = 12
+text = "40$"
+horizontal_alignment = 2
+
+[node name="HeatButton" type="Button" parent="TurretSelector/HBoxContainer" unique_id=1015525571]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_plydf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ntmo")
+shortcut = SubResource("Shortcut_57qmd")
+icon = SubResource("AtlasTexture_lgguw")
+metadata/scene_id = 2
+metadata/price = 60
+
+[node name="Label" type="Label" parent="TurretSelector/HBoxContainer/HeatButton" unique_id=1485660164]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 39.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_font_sizes/font_size = 12
+text = "60$"
+horizontal_alignment = 2
+
+[node name="Feedback" type="NinePatchRect" parent="." unique_id=2113638032]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.88900006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.040008545
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_ktti3")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="WaveCount" type="Label" parent="Feedback" unique_id=1574818544]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -15.0
+offset_right = 105.0
+offset_bottom = 1.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_font_sizes/font_size = 15
+text = "Current Wave - 1"
+
+[node name="RemainingWave" type="Label" parent="Feedback" unique_id=835688610]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 105.0
+offset_bottom = 15.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_font_sizes/font_size = 15
+text = "Remaining Wave - 1"
+
+[node name="SkipWave" type="Button" parent="Feedback" unique_id=1554848738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41900003
+anchor_top = 0.17500001
+anchor_right = 0.49400002
+anchor_bottom = 0.77500004
+offset_left = -0.08001709
+offset_right = -0.08000183
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7vwb")
+icon = ExtResource("5_8dubc")
+expand_icon = true
+
+[node name="Score" type="Label" parent="Feedback" unique_id=1685435583]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -15.0
+offset_right = -12.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8dubc")
+theme_override_font_sizes/font_size = 30
+text = "$00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Feedback" unique_id=367829754]
+visible = false
+layout_mode = 0
+offset_left = 242.0
+offset_top = 8.0
+offset_right = 263.0
+offset_bottom = 29.0
+texture = ExtResource("5_cgfq5")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="Feedback/SkipWave" to="." method="_on_skip_wave_pressed"]

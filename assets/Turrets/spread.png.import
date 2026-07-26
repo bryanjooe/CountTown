@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1c788cja7ake"
-path="res://.godot/imported/digital.png-ce39eb12af554fce38403213b2686025.ctex"
+uid="uid://csumn6rlu2nyy"
+path="res://.godot/imported/spread.png-6eb977b416ee3a21744ccf061a75ee84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/digital.png"
-dest_files=["res://.godot/imported/digital.png-ce39eb12af554fce38403213b2686025.ctex"]
+source_file="res://assets/turrets/spread.png"
+dest_files=["res://.godot/imported/spread.png-6eb977b416ee3a21744ccf061a75ee84.ctex"]
 
 [params]
 

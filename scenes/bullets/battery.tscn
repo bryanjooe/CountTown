@@ -3,14 +3,20 @@
 [ext_resource type="Script" uid="uid://k27gkyond6mv" path="res://scripts/bullet.gd" id="1_8cdsi"]
 [ext_resource type="Texture2D" uid="uid://b71ldfpwq2med" path="res://assets/battery.png" id="2_8cdsi"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1rwjr"]
-radius = 6.0827627
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vkdb"]
+size = Vector2(10, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_647wx"]
+atlas = ExtResource("2_8cdsi")
+region = Rect2(0, 0, 32, 32)
 
 [node name="Battery" type="CharacterBody2D" unique_id=1119802546 groups=["bullet"]]
 script = ExtResource("1_8cdsi")
+isFollow = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1609455510]
-shape = SubResource("CircleShape2D_1rwjr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718119610]
+shape = SubResource("RectangleShape2D_8vkdb")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316918586]
-texture = ExtResource("2_8cdsi")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1182185616]
+position = Vector2(1, 0)
+texture = SubResource("AtlasTexture_647wx")

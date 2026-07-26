@@ -3,13 +3,21 @@
 [ext_resource type="Script" uid="uid://d07ykklsmw7nv" path="res://scripts/levelManager.gd" id="1_1seuy"]
 [ext_resource type="Texture2D" uid="uid://doeckavtqhuvl" path="res://assets/tileset.png" id="1_dywbp"]
 [ext_resource type="Script" uid="uid://bo34d41f1twbc" path="res://scripts/spawnClock.gd" id="2_1seuy"]
-[ext_resource type="PackedScene" uid="uid://3dv2gyrgrm33" path="res://scenes/clocks/digital_clock.tscn" id="3_2r1tl"]
+[ext_resource type="PackedScene" uid="uid://3dv2gyrgrm33" path="res://scenes/clocks/digitalClock.tscn" id="3_2r1tl"]
 [ext_resource type="Script" uid="uid://bgnpx27iwjob8" path="res://scripts/placeTurret.gd" id="4_8a7m2"]
 [ext_resource type="Script" uid="uid://b2kajsv0ptbpk" path="res://scripts/spawn_wave.gd" id="5_5ntmo"]
+[ext_resource type="PackedScene" uid="uid://djynauus2xy5m" path="res://scenes/levels/level2.tscn" id="5_g7tkf"]
 [ext_resource type="PackedScene" uid="uid://bghkcxvwtqgli" path="res://scenes/turrets/plasma.tscn" id="5_plydf"]
-[ext_resource type="Script" uid="uid://c4lxqq1fu8yra" path="res://scripts/uimanager.gd" id="7_2r1tl"]
-[ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="8_8a7m2"]
-[ext_resource type="Texture2D" uid="uid://dk0us3wimckx" path="res://assets/coin.png" id="9_plydf"]
+[ext_resource type="PackedScene" uid="uid://dtjg0f1fmvbq8" path="res://scenes/crack.tscn" id="6_ps2vj"]
+[ext_resource type="PackedScene" uid="uid://cj8blsdbgb5uo" path="res://scenes/turrets/heat.tscn" id="8_nkeig"]
+[ext_resource type="Script" uid="uid://c4lxqq1fu8yra" path="res://scripts/uimanager.gd" id="9_jprdt"]
+[ext_resource type="PackedScene" uid="uid://bxuco4xghohkd" path="res://scenes/turrets/spread.tscn" id="10_1xax6"]
+[ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="10_ps2vj"]
+[ext_resource type="Texture2D" uid="uid://h7kmjv1b3h3w" path="res://assets/turrets/heat.png" id="11_sbmf2"]
+[ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="12_1xax6"]
+[ext_resource type="Texture2D" uid="uid://ckejs1e3ne0i5" path="res://assets/forwardButton.png" id="13_g7tkf"]
+[ext_resource type="Texture2D" uid="uid://dk0us3wimckx" path="res://assets/coin.png" id="14_4fww7"]
+[ext_resource type="Texture2D" uid="uid://csumn6rlu2nyy" path="res://assets/turrets/spread.png" id="14_g7tkf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pu3yx"]
 texture = ExtResource("1_dywbp")
@@ -515,6 +523,16 @@ terrain_set_2/terrain_0/name = "Terrain 0"
 terrain_set_2/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/1 = SubResource("TileSetAtlasSource_pu3yx")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_sbmf2"]
+scenes/3/scene = ExtResource("6_ps2vj")
+
+[sub_resource type="TileSet" id="TileSet_1xax6"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_sbmf2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(576, 256)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(19, 32)
 
@@ -527,25 +545,27 @@ point_count = 2
 
 [sub_resource type="Resource" id="Resource_nfihu"]
 script = ExtResource("5_5ntmo")
-delay_after = 10.0
+delay_after = 20.0
 metadata/_custom_type_script = "uid://b2kajsv0ptbpk"
 
 [sub_resource type="Resource" id="Resource_lgguw"]
 script = ExtResource("5_5ntmo")
 count = 2
 spawn_interval = 3.0
-delay_after = 10.0
+delay_after = 25.0
 metadata/_custom_type_script = "uid://b2kajsv0ptbpk"
 
 [sub_resource type="Resource" id="Resource_nkeig"]
 script = ExtResource("5_5ntmo")
-count = 4
+count = 3
 spawn_interval = 3.0
 delay_after = 10.0
 metadata/_custom_type_script = "uid://b2kajsv0ptbpk"
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_gubc5"]
 scenes/1/scene = ExtResource("5_plydf")
+scenes/2/scene = ExtResource("8_nkeig")
+scenes/3/scene = ExtResource("10_1xax6")
 
 [sub_resource type="TileSet" id="TileSet_d0u6y"]
 tile_size = Vector2i(32, 32)
@@ -575,6 +595,14 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="InputEventKey" id="InputEventKey_nfihu"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_g4v7s"]
+events = [SubResource("InputEventKey_nfihu")]
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rt2n2"]
 load_path = "res://.godot/imported/Plasma.png-4acfa4151e26dfa3168cca3f7427ddec.ctex"
 
@@ -582,13 +610,51 @@ load_path = "res://.godot/imported/Plasma.png-4acfa4151e26dfa3168cca3f7427ddec.c
 atlas = SubResource("CompressedTexture2D_rt2n2")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="InputEventKey" id="InputEventKey_lgguw"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_57qmd"]
+events = [SubResource("InputEventKey_lgguw")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgguw"]
+atlas = ExtResource("11_sbmf2")
+region = Rect2(130, -1, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fww7"]
+atlas = ExtResource("14_g7tkf")
+region = Rect2(130, -1, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7vwb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.24211606, 0.25772372, 0.3396396, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 2
+
 [node name="MainScene" type="Node2D" unique_id=2090338544]
 script = ExtResource("1_1seuy")
+startingMoney = 80
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=741178620]
 use_parent_material = true
 tile_map_data = PackedByteArray("AAAAAAQAAQACAAIAAAABAAQAAQAKAAAAAAACAAQAAQAJAAAAAAADAAQAAQAJAAAAAAADAAMAAQAJAAAAAAADAAIAAQALAAIAAAACAAIAAQAJAAAAAAAAAAMAAQACAAEAAAAEAAMAAQAMAAIAAAAEAAQAAQALAAAAAAAFAAQAAQALAAAAAAAAAAUAAQAHAAIAAAABAAUAAQAHAAIAAAACAAUAAQAHAAIAAAADAAUAAQAHAAAAAAAEAAIAAQAMAAAAAAAFAAIAAQANAAAAAAAFAAMAAQANAAIAAAAGAAQAAQAKAAAAAAAGAAMAAQANAAIAAAAGAAIAAQANAAAAAAAGAAEAAQALAAAAAAAFAAEAAQAJAAAAAAAEAAEAAQAJAAAAAAADAAEAAQAJAAAAAAACAAEAAQALAAEAAAABAAEAAQAJAAAAAAAAAAEAAQACAAEAAAAFAAUAAQAHAAIAAAAGAAUAAQAHAAIAAAAHAAYAAQAKAAAAAAAHAAcAAQANAAAAAAAGAAYAAQAJAAAAAAAEAAUAAQAHAAIAAAAFAAYAAQAJAAAAAAAEAAYAAQAJAAAAAAADAAYAAQAJAAAAAAACAAYAAQALAAAAAAAAAAYAAQACAAAAAAAAAAcAAQACAAEAAAABAAcAAQAJAAAAAAACAAcAAQAJAAAAAAABAAYAAQAJAAAAAAADAAcAAQAJAAAAAAAEAAcAAQAJAAAAAAAFAAcAAQAJAAAAAAAGAAcAAQAMAAAAAAAHAAUAAQAHAAAAAAAHAAEAAQAJAAAAAAAHAAIAAQAOAAAAAAAHAAMAAQAOAAIAAAAHAAQAAQALAAAAAAAAAAAAAQADAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAADAAAAAQABAAIAAAAEAAAAAQAEAAAAAAAFAAAAAQABAAIAAAAGAAAAAQAEAAAAAAAHAAAAAQABAAIAAAAIAAAAAQABAAIAAAAJAAAAAQAEAAAAAAAKAAAAAQAEAAAAAAALAAAAAQAEAAAAAAAMAAAAAQAEAAAAAAANAAAAAQAEAAAAAAAOAAAAAQABAAIAAAAPAAAAAQABAAIAAAAQAAAAAQABAAIAAAARAAAAAQABAAIAAAASAAAAAQABAAIAAAATAAAAAQAFAAAAAAATAAEAAQAFAAEAAAASAAEAAQAJAAAAAAARAAEAAQAJAAAAAAAQAAEAAQAJAAAAAAAPAAEAAQAOAAAAAAAOAAEAAQAMAAAAAAANAAEAAQAJAAAAAAAMAAEAAQALAAEAAAALAAEAAQAJAAAAAAAKAAEAAQAKAAAAAAAJAAEAAQAKAAAAAAAIAAEAAQAJAAAAAAAIAAIAAQALAAEAAAAJAAIAAQAJAAAAAAAKAAIAAQALAAAAAAALAAIAAQALAAEAAAAMAAIAAQAJAAAAAAANAAIAAQAKAAAAAAAOAAIAAQAMAAEAAAAPAAIAAQAOAAEAAAAQAAIAAQALAAIAAAARAAIAAQAJAAAAAAASAAIAAQALAAAAAAATAAIAAQAFAAEAAAAIAAMAAQAJAAAAAAAIAAQAAQAJAAAAAAAJAAQAAQAJAAAAAAAJAAMAAQAJAAAAAAAIAAUAAQAHAAAAAAAKAAQAAQAJAAAAAAALAAMAAQAJAAAAAAAMAAMAAQALAAAAAAAKAAMAAQALAAEAAAAJAAUAAQAHAAIAAAAIAAYAAQAJAAAAAAANAAMAAQAJAAAAAAALAAQAAQAJAAAAAAAKAAUAAQAHAAIAAAAJAAcAAQAOAAAAAAAIAAcAAQANAAAAAAAKAAcAAQAJAAAAAAAKAAYAAQAJAAAAAAAJAAYAAQALAAAAAAALAAUAAQAHAAAAAAAMAAQAAQALAAEAAAAOAAMAAQAMAAIAAAANAAQAAQAJAAAAAAAMAAUAAQAHAAAAAAAPAAMAAQAOAAIAAAAPAAUAAQAHAAIAAAAQAAMAAQAJAAAAAAAQAAUAAQAHAAIAAAARAAMAAQALAAAAAAASAAMAAQALAAEAAAASAAQAAQAJAAAAAAASAAUAAQAHAAIAAAATAAMAAQAFAAEAAAATAAQAAQAAAAIAAAATAAUAAQAHAAAAAAABAAIAAQAJAAAAAAAAAAIAAQADAAEAAAABAAMAAQAJAAAAAAACAAMAAQAKAAAAAAAAAAkAAQADAAIAAAABAAkAAQAEAAIAAAACAAkAAQAEAAIAAAADAAkAAQABAAAAAAAEAAkAAQAEAAIAAAAFAAkAAQABAAAAAAAGAAkAAQABAAAAAAAQAAkAAQAEAAIAAAARAAkAAQAEAAIAAAASAAkAAQABAAAAAAATAAkAAQAFAAIAAAAAAAsAAQABAAEAAAABAAsAAQABAAEAAAACAAsAAQABAAEAAAADAAsAAQABAAEAAAAEAAsAAQABAAEAAAAFAAsAAQABAAEAAAAGAAsAAQABAAEAAAAHAAsAAQABAAEAAAAIAAsAAQABAAEAAAAJAAsAAQABAAEAAAAKAAsAAQABAAEAAAALAAsAAQABAAEAAAAMAAsAAQABAAEAAAANAAsAAQABAAEAAAAOAAsAAQABAAEAAAAPAAsAAQABAAEAAAAQAAsAAQABAAEAAAARAAsAAQABAAEAAAASAAsAAQABAAEAAAATAAsAAQABAAEAAAAQAAYAAQAJAAAAAAAPAAYAAQAJAAAAAAALAAYAAQAKAAAAAAANAAgAAQAOAAIAAAAMAAgAAQAMAAIAAAALAAgAAQALAAEAAAAKAAgAAQAKAAAAAAAJAAgAAQAOAAIAAAAIAAgAAQANAAIAAAAHAAgAAQANAAIAAAAGAAgAAQAMAAIAAAAMAAcAAQAMAAEAAAANAAcAAQANAAEAAAALAAcAAQAJAAAAAAAOAAcAAQAOAAIAAAAPAAcAAQALAAEAAAAQAAcAAQALAAIAAAASAAcAAQAJAAAAAAARAAgAAQALAAEAAAAQAAgAAQAKAAAAAAAPAAgAAQAJAAAAAAAOAAgAAQAJAAAAAAASAAgAAQAJAAAAAAAAAAgAAQADAAEAAAABAAgAAQAKAAAAAAACAAgAAQALAAIAAAADAAgAAQAJAAAAAAAEAAgAAQAKAAAAAAAFAAgAAQAJAAAAAAAIAAkAAQAEAAIAAAAJAAkAAQABAAAAAAAKAAkAAQAEAAIAAAALAAkAAQAEAAIAAAAMAAkAAQAEAAIAAAANAAkAAQAEAAIAAAAOAAkAAQABAAAAAAAPAAkAAQABAAAAAAAHAAkAAQABAAAAAAASAAYAAQAJAAAAAAARAAUAAQAHAAAAAAARAAQAAQAJAAAAAAARAAcAAQAJAAAAAAARAAYAAQALAAAAAAAQAAQAAQAJAAAAAAAPAAQAAQAJAAAAAAAOAAYAAQAOAAAAAAAOAAUAAQAHAAIAAAAOAAQAAQAJAAAAAAANAAYAAQANAAAAAAANAAUAAQAHAAAAAAAMAAYAAQAMAAAAAAATAAcAAQAFAAEAAAATAAYAAQAAAAAAAAATAAgAAQAAAAEAAAAAAAoAAQABAAEAAAABAAoAAQABAAEAAAACAAoAAQABAAEAAAADAAoAAQABAAEAAAAEAAoAAQABAAEAAAAFAAoAAQABAAEAAAAGAAoAAQABAAEAAAAHAAoAAQABAAEAAAAIAAoAAQABAAEAAAAJAAoAAQABAAEAAAAKAAoAAQABAAEAAAALAAoAAQABAAEAAAAMAAoAAQABAAEAAAANAAoAAQABAAEAAAAOAAoAAQABAAEAAAAPAAoAAQABAAEAAAAQAAoAAQABAAEAAAARAAoAAQABAAEAAAASAAoAAQABAAEAAAATAAoAAQABAAEAAAD//wQAAQABAAIAAAD//wUAAQAGAAIAAAD//wYAAQAEAAIAAAAUAAQAAQABAAIAAAAUAAUAAQAIAAIAAAAUAAYAAQAEAAIAAAD+/wQAAQADAAAAAAD+/wUAAQADAAEAAAD+/wYAAQADAAIAAAAVAAQAAQAFAAAAAAAVAAUAAQAFAAEAAAAVAAYAAQAFAAIAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
+
+[node name="Crack" type="TileMapLayer" parent="." unique_id=1339765127]
+tile_set = SubResource("TileSet_1xax6")
+
+[node name="Playable" type="Area2D" parent="." unique_id=2112962469]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playable" unique_id=1191668843]
+position = Vector2(320, 160)
+shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="ClockEnd" type="Area2D" parent="." unique_id=157596023]
 
@@ -599,12 +665,13 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="Path2D" type="Path2D" parent="." unique_id=852231817]
 curve = SubResource("Curve2D_gubc5")
 script = ExtResource("2_1seuy")
+next_level_scene = ExtResource("5_g7tkf")
 available_scenes = Array[PackedScene]([ExtResource("3_2r1tl")])
 spawn_sequence = Array[ExtResource("5_5ntmo")]([SubResource("Resource_nfihu"), SubResource("Resource_lgguw"), SubResource("Resource_nkeig")])
 
 [node name="Turrets" type="Node2D" parent="." unique_id=254760210 node_paths=PackedStringArray("turret_buttons")]
 script = ExtResource("4_8a7m2")
-turret_buttons = [NodePath("../UI/TurretSelector/HBoxContainer/PlasmaButton")]
+turret_buttons = [NodePath("../UI/TurretSelector/HBoxContainer/PlasmaButton"), NodePath("../UI/TurretSelector/HBoxContainer/HeatButton"), NodePath("../UI/TurretSelector/HBoxContainer/SpreadButton")]
 
 [node name="TurretLayer" type="TileMapLayer" parent="Turrets" unique_id=1908353824]
 tile_set = SubResource("TileSet_d0u6y")
@@ -613,10 +680,10 @@ tile_set = SubResource("TileSet_d0u6y")
 modulate = Color(1, 1, 1, 0.24705882)
 tile_set = SubResource("TileSet_d0u6y")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=795012452]
-script = ExtResource("7_2r1tl")
+[node name="UI" type="CanvasLayer" parent="." unique_id=426023260]
+script = ExtResource("9_jprdt")
 
-[node name="TurretSelector" type="Control" parent="UI" unique_id=918665631]
+[node name="TurretSelector" type="Control" parent="UI" unique_id=2025989107]
 layout_mode = 3
 anchor_top = 0.88900006
 anchor_right = 0.5
@@ -624,8 +691,9 @@ anchor_bottom = 1.0
 offset_top = -0.040008545
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/TurretSelector" unique_id=319381981]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/TurretSelector" unique_id=638917284]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -633,25 +701,70 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlasmaButton" type="Button" parent="UI/TurretSelector/HBoxContainer" unique_id=1434903044]
+[node name="PlasmaButton" type="Button" parent="UI/TurretSelector/HBoxContainer" unique_id=1698731959]
 layout_mode = 2
+mouse_filter = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_plydf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5ntmo")
+shortcut = SubResource("Shortcut_g4v7s")
 icon = SubResource("AtlasTexture_c16ls")
 metadata/scene_id = 1
 metadata/price = 40
 
-[node name="Label" type="Label" parent="UI/TurretSelector/HBoxContainer/PlasmaButton" unique_id=1863843857]
+[node name="Label" type="Label" parent="UI/TurretSelector/HBoxContainer/PlasmaButton" unique_id=776965033]
 layout_mode = 0
 offset_top = 2.0
 offset_right = 39.0
 offset_bottom = 25.0
-theme_override_fonts/font = ExtResource("8_8a7m2")
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
 theme_override_font_sizes/font_size = 12
 text = "40$"
 horizontal_alignment = 2
 
-[node name="Feedback" type="ColorRect" parent="UI" unique_id=1850725200]
+[node name="HeatButton" type="Button" parent="UI/TurretSelector/HBoxContainer" unique_id=1015525571]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_plydf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ntmo")
+shortcut = SubResource("Shortcut_57qmd")
+icon = SubResource("AtlasTexture_lgguw")
+metadata/scene_id = 2
+metadata/price = 60
+
+[node name="Label" type="Label" parent="UI/TurretSelector/HBoxContainer/HeatButton" unique_id=1485660164]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 39.0
+offset_bottom = 25.0
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_font_sizes/font_size = 12
+text = "60$"
+horizontal_alignment = 2
+
+[node name="SpreadButton" type="Button" parent="UI/TurretSelector/HBoxContainer" unique_id=118105256]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_plydf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ntmo")
+shortcut = SubResource("Shortcut_57qmd")
+icon = SubResource("AtlasTexture_4fww7")
+metadata/scene_id = 3
+metadata/price = 100
+
+[node name="Label" type="Label" parent="UI/TurretSelector/HBoxContainer/SpreadButton" unique_id=989130719]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 39.0
+offset_bottom = 25.0
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_font_sizes/font_size = 12
+text = "100$"
+horizontal_alignment = 2
+
+[node name="Feedback" type="NinePatchRect" parent="UI" unique_id=2113638032]
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.88900006
@@ -660,9 +773,78 @@ anchor_bottom = 1.0
 offset_top = -0.040008545
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.22844869, 0.24339658, 0.32192546, 1)
+mouse_filter = 1
+texture = ExtResource("12_1xax6")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
 
-[node name="Score" type="Label" parent="UI/Feedback" unique_id=268083206]
+[node name="WaveCount" type="Label" parent="UI/Feedback" unique_id=1574818544]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -15.0
+offset_right = 105.0
+offset_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_font_sizes/font_size = 15
+text = "Current Wave - 1"
+
+[node name="RemainingWave" type="Label" parent="UI/Feedback" unique_id=835688610]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 105.0
+offset_bottom = 15.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_font_sizes/font_size = 15
+text = "Remaining Wave - 1"
+
+[node name="FinalWave" type="Label" parent="UI/Feedback" unique_id=377214056]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -15.0
+offset_right = 135.0
+offset_bottom = 15.0
+grow_vertical = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_font_sizes/font_size = 28
+text = "Final Wave"
+vertical_alignment = 1
+
+[node name="SkipWave" type="Button" parent="UI/Feedback" unique_id=1554848738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41900003
+anchor_top = 0.17500001
+anchor_right = 0.49400002
+anchor_bottom = 0.77500004
+offset_left = -0.08001709
+offset_right = -0.08000183
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p7vwb")
+icon = ExtResource("13_g7tkf")
+expand_icon = true
+
+[node name="Score" type="Label" parent="UI/Feedback" unique_id=1685435583]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -675,21 +857,25 @@ offset_right = -12.0
 offset_bottom = 16.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("8_8a7m2")
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("10_ps2vj")
 theme_override_font_sizes/font_size = 30
 text = "$00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/Feedback" unique_id=368499730]
+[node name="TextureRect" type="TextureRect" parent="UI/Feedback" unique_id=367829754]
 visible = false
 layout_mode = 0
 offset_left = 242.0
 offset_top = 8.0
 offset_right = 263.0
 offset_bottom = 29.0
-texture = ExtResource("9_plydf")
+texture = ExtResource("14_4fww7")
 expand_mode = 1
 stretch_mode = 5
 
+[connection signal="mouse_entered" from="Playable" to="Turrets" method="_on_playable_mouse_entered"]
+[connection signal="mouse_exited" from="Playable" to="Turrets" method="_on_playable_mouse_exited"]
 [connection signal="area_entered" from="ClockEnd" to="Path2D" method="_on_clock_end_area_entered"]
+[connection signal="pressed" from="UI/Feedback/SkipWave" to="Path2D" method="skipWave"]

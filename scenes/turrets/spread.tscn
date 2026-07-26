@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://bxuco4xghohkd"]
+
+[ext_resource type="Script" uid="uid://cx4620dfg7ld2" path="res://scripts/turrets/shotGun.gd" id="1_k6m14"]
+[ext_resource type="PackedScene" uid="uid://dkmhvu4l1xowe" path="res://scenes/bullets/pellets.tscn" id="2_ikd7h"]
+[ext_resource type="Texture2D" uid="uid://csumn6rlu2nyy" path="res://assets/turrets/spread.png" id="3_ikd7h"]
+[ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="4_f5s7u"]
+[ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="5_5lhm0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgi0e"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3q0u"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 150.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjwv7"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnyrt"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo53y"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjwv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnyrt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo53y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huwx6"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxmi8"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xnun"]
+atlas = ExtResource("3_ikd7h")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huwx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxmi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xnun")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_w5kdm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Joint/Mantle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hgi0e"]
+resource_name = "recoil"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Joint/Mantle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_epg6p"]
+_data = {
+&"RESET": SubResource("Animation_w5kdm"),
+&"recoil": SubResource("Animation_hgi0e")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42xgw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13682577, 0.13682574, 0.13682571, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Turret" type="Node2D" unique_id=1472355877]
+script = ExtResource("1_k6m14")
+shotgun_bullet_scene = ExtResource("2_ikd7h")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=905249188]
+texture = SubResource("AtlasTexture_hgi0e")
+
+[node name="BaseSelect" type="Sprite2D" parent="." unique_id=1106992276]
+visible = false
+texture = SubResource("AtlasTexture_b3q0u")
+
+[node name="ShootRadius" type="Area2D" parent="." unique_id=1316814525]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShootRadius" unique_id=1960407185]
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="TurretArea" type="Area2D" parent="." unique_id=36167888]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TurretArea" unique_id=422674604]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Joint" type="Node2D" parent="." unique_id=766045710]
+
+[node name="Barrel" type="Node2D" parent="Joint" unique_id=712994141]
+position = Vector2(22, -3)
+
+[node name="Mantle" type="AnimatedSprite2D" parent="Joint" unique_id=1472559828]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+offset = Vector2(4, -1)
+
+[node name="MantleSelect" type="AnimatedSprite2D" parent="Joint" unique_id=1557321343]
+visible = false
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+offset = Vector2(4, -1)
+
+[node name="Cooldown" type="Timer" parent="." unique_id=414944908]
+wait_time = 2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=855937142]
+libraries/ = SubResource("AnimationLibrary_epg6p")
+
+[node name="UpgradeUI" type="NinePatchRect" parent="." unique_id=1460484509]
+visible = false
+z_index = 4096
+offset_top = -142.0
+offset_right = 136.0
+mouse_filter = 1
+texture = ExtResource("4_f5s7u")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UpgradeUI" unique_id=224794648]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05882353
+anchor_top = 0.056338027
+anchor_right = 0.9411765
+anchor_bottom = 0.96478873
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=2082427272]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_font_sizes/font_size = 20
+text = "Spread"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=307442551]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_font_sizes/font_size = 10
+text = "Just a Shotgun Turret ;)"
+autowrap_mode = 3
+
+[node name="Damage" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=2088260191]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_font_sizes/font_size = 10
+text = "Damage : 3s"
+
+[node name="Cooldown" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=405859569]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_font_sizes/font_size = 10
+text = "CoolDown : 1s"
+
+[node name="Radius" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=796661773]
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_font_sizes/font_size = 10
+text = "Target Radius : 15m"
+
+[node name="Upgrade" type="Button" parent="UpgradeUI" unique_id=561252179]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -33.0
+offset_right = 40.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("5_5lhm0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_42xgw")
+text = "Upgrade 20$"
+expand_icon = true
+
+[connection signal="mouse_entered" from="TurretArea" to="." method="_on_turret_area_mouse_entered"]
+[connection signal="mouse_exited" from="TurretArea" to="." method="_on_turret_area_mouse_exited"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="mouse_entered" from="UpgradeUI" to="." method="_on_ui_mouse_entered"]
+[connection signal="mouse_exited" from="UpgradeUI" to="." method="_on_ui_mouse_exited"]
+[connection signal="pressed" from="UpgradeUI/Upgrade" to="." method="_on_upgrade_pressed"]

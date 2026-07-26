@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://b0a111r6kp6mh"]
 
 [ext_resource type="Script" uid="uid://bo34d41f1twbc" path="res://scripts/spawnClock.gd" id="2_c16ls"]
-[ext_resource type="PackedScene" uid="uid://3dv2gyrgrm33" path="res://scenes/clocks/digital_clock.tscn" id="2_pw63i"]
+[ext_resource type="PackedScene" uid="uid://3dv2gyrgrm33" path="res://scenes/clocks/digitalClock.tscn" id="2_pw63i"]
 [ext_resource type="PackedScene" uid="uid://cgpii78kd1x7k" path="res://scenes/turrets/turret.tscn" id="3_7ykc4"]
 [ext_resource type="Script" uid="uid://bgnpx27iwjob8" path="res://scripts/placeTurret.gd" id="3_gubc5"]
 [ext_resource type="Texture2D" uid="uid://doeckavtqhuvl" path="res://assets/tileset.png" id="4_pu3yx"]
-[ext_resource type="Texture2D" uid="uid://4m4e3ltmhfam" path="res://assets/Turrets/Basic.png" id="5_gubc5"]
+[ext_resource type="Texture2D" uid="uid://4m4e3ltmhfam" path="res://assets/turrets/Basic.png" id="5_gubc5"]
 [ext_resource type="PackedScene" uid="uid://bghkcxvwtqgli" path="res://scenes/turrets/plasma.tscn" id="5_rt2n2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pu3yx"]
@@ -544,7 +544,6 @@ tile_set = SubResource("TileSet_yf5fn")
 [node name="Path2D" type="Path2D" parent="." unique_id=852231817]
 curve = SubResource("Curve2D_gubc5")
 script = ExtResource("2_c16ls")
-scene_to_spawn = ExtResource("2_pw63i")
 
 [node name="Clock" parent="Path2D" unique_id=137417913 instance=ExtResource("2_pw63i")]
 position = Vector2(-65, 80)
