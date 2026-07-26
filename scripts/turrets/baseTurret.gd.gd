@@ -12,6 +12,7 @@ var is_selected: bool = false
 @export var level: int = 0
 @export var lvlDamage: Array[int] = [3, 6, 9]
 @export var lvlRadius: Array[float] = [150.0, 200.0, 250.0]
+@export var lvlCooldown: Array[float] = [2.0, 1.6, 1.2]
 @export var lvlCost: Array[int] = [20, 30, 40]
 
 @export var bulletscene: PackedScene
@@ -38,6 +39,7 @@ func _ready() -> void:
 		
 	update_ui_text()
 	update_radius()
+	update_cooldown() # <--- Set initial timer wait time
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -95,16 +97,31 @@ func update_radius() -> void:
 		if col_shape.shape is CircleShape2D:
 			col_shape.shape.radius = lvlRadius[level]
 
+func update_cooldown() -> void:
+	# Updates the Timer node's wait time based on current level
+	if $Cooldown:
+		$Cooldown.wait_time = lvlCooldown[level]
+
 func update_ui_text() -> void:
 	$UpgradeUI/VBoxContainer/Title.text = turretName + " Lv. " + str(level + 1)
+	
 	if level < lvlDamage.size() - 1:
 		$UpgradeUI/VBoxContainer/Damage.text = "Damage: " + str(lvlDamage[level]) + " -> " + str(lvlDamage[level + 1])
 		$UpgradeUI/VBoxContainer/Radius.text = "Radius: " + str(lvlRadius[level]) + " -> " + str(lvlRadius[level + 1])
+		
+		# Added Cooldown display to UI (if you have a Cooldown label node)
+		if $UpgradeUI/VBoxContainer.has_node("Cooldown"):
+			$UpgradeUI/VBoxContainer/Cooldown.text = "Attack Speed: " + str(lvlCooldown[level]) + "s -> " + str(lvlCooldown[level + 1]) + "s"
+			
 		$UpgradeUI/Upgrade.text = "Upgrade: " + str(lvlCost[level]) + "$"
 		$UpgradeUI/Upgrade.disabled = false
 	else:
 		$UpgradeUI/VBoxContainer/Damage.text = "Damage: " + str(lvlDamage[level])
 		$UpgradeUI/VBoxContainer/Radius.text = "Radius: " + str(lvlRadius[level])
+		
+		if $UpgradeUI/VBoxContainer.has_node("Cooldown"):
+			$UpgradeUI/VBoxContainer/Cooldown.text = "Attack Speed: " + str(lvlCooldown[level]) + "s"
+			
 		$UpgradeUI/Upgrade.text = "MAX LEVEL"
 		$UpgradeUI/Upgrade.disabled = true
 
@@ -114,6 +131,7 @@ func _on_upgrade_pressed() -> void:
 		if level < lvlDamage.size() - 1:
 			level += 1
 			update_radius()
+			update_cooldown() # <--- Update the timer on level up
 			update_ui_text()
 			queue_redraw()
 
@@ -143,7 +161,6 @@ func clamp_ui_to_screen() -> void:
 	$UpgradeUI.global_position = current_pos
 
 func _draw() -> void:
-	# Range circle renders when hovered OR when clicked open
 	if is_hovered or is_hoveredUI or is_selected:
 		var radius = lvlRadius[level]
 		draw_arc(Vector2.ZERO, radius, 0, TAU, 64, Color(1, 1, 1, 0.6), 2.0)
@@ -152,13 +169,11 @@ func _draw() -> void:
 func update_visuals() -> void:
 	var show_highlight = is_hovered or is_hoveredUI or is_selected
 	
-	# Sprites swap when hovered or selected
 	$Base.visible = not show_highlight
 	$BaseSelect.visible = show_highlight
 	$Joint/Mantle.visible = not show_highlight
 	$Joint/MantleSelect.visible = show_highlight
 	
-	# UI opens ONLY when clicked (is_selected)
 	$UpgradeUI.visible = is_selected
 	
 	if is_selected:
@@ -183,9 +198,9 @@ func _on_ui_mouse_exited() -> void:
 	_check_mouse_exit_buffer()
 
 func _check_mouse_exit_buffer() -> void:
-	# Brief buffer frame check to close UI when mouse leaves both UI and Turret
 	get_tree().create_timer(0.05).timeout.connect(func():
 		if not is_hovered and not is_hoveredUI:
 			is_selected = false
 			update_visuals()
 	)
+	

@@ -225,7 +225,7 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_fonts/font = ExtResource("5_kuvvl")
 theme_override_font_sizes/font_size = 10
-text = "CoolDown : 1s"
+text = "CoolDown : 2s"
 
 [node name="Radius" type="Label" parent="UpgradeUI/VBoxContainer" unique_id=796661773]
 layout_mode = 2

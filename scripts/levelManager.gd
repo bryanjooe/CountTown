@@ -4,6 +4,7 @@ extends Node2D
 
 func _ready() -> void:
 	Global.money = startingMoney
+	
 	pass
 
 func _process(delta: float) -> void:
