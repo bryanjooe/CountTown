@@ -13,9 +13,9 @@ func _ready() -> void:
 
 	turretName = "Spread"
 	level = 0
-	lvlDamage = [2, 4, 6]
+	lvlDamage = [1, 2, 3]
 	lvlRadius = [90.0, 130.0, 160.0]
-	lvlCost = [25, 45, 70]
+	lvlCost = [40, 60, 100]
 	
 	super._ready()
 
@@ -35,6 +35,7 @@ func select_target() -> Node2D:
 	return closest_enemy
 
 func shoot() -> void:
+	$ShootSound.play()
 	target = select_target()
 	if not target or not bulletscene:
 		return

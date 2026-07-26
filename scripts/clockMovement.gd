@@ -31,6 +31,7 @@ func reset_timer(time: float = -1.0) -> void:
 	var target_time: float = time if time >= 0.0 else count_down_time
 	timeRemaining = target_time
 	$AnimationPlayer.play("rewind")
+	$HitSound.play()
 	
 	if target_time > 0.0:
 		timer.start(target_time)

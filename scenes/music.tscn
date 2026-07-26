@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cqeiv1nnocvi3"]
+
+[ext_resource type="AudioStream" uid="uid://dk2pf4u7s7nwq" path="res://assets/sfx/music.mp3" id="1_05ggv"]
+
+[node name="Music" type="Node2D" unique_id=1408295423]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=717555000]
+stream = ExtResource("1_05ggv")
+autoplay = true
+parameters/looping = true

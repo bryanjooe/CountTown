@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bxq3reu6p6rxo" path="res://scenes/bullets/battery.tscn" id="2_hgi0e"]
 [ext_resource type="Texture2D" uid="uid://b0lsq2qjump40" path="res://assets/turrets/Plasma.png" id="3_w5kdm"]
 [ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="4_epg6p"]
+[ext_resource type="AudioStream" uid="uid://c7qma33ucodw7" path="res://assets/sfx/laserShoot.wav" id="4_kuvvl"]
 [ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="5_kuvvl"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w5kdm"]
@@ -173,6 +174,10 @@ wait_time = 2.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=855937142]
 libraries/ = SubResource("AnimationLibrary_epg6p")
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=687863048]
+stream = ExtResource("4_kuvvl")
+volume_db = -9.0
 
 [node name="UpgradeUI" type="NinePatchRect" parent="." unique_id=1460484509]
 visible = false

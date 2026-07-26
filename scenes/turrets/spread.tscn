@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cx4620dfg7ld2" path="res://scripts/turrets/shotGun.gd" id="1_k6m14"]
 [ext_resource type="PackedScene" uid="uid://dkmhvu4l1xowe" path="res://scenes/bullets/pellets.tscn" id="2_ikd7h"]
 [ext_resource type="Texture2D" uid="uid://csumn6rlu2nyy" path="res://assets/turrets/spread.png" id="3_ikd7h"]
+[ext_resource type="AudioStream" uid="uid://bgikpnxrae660" path="res://assets/sfx/shotgun.mp3" id="4_b3q0u"]
 [ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="4_f5s7u"]
 [ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="5_5lhm0"]
 
@@ -165,6 +166,10 @@ offset = Vector2(4, -1)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=414944908]
 wait_time = 2.0
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1240092491]
+stream = ExtResource("4_b3q0u")
+volume_db = -15.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=855937142]
 libraries/ = SubResource("AnimationLibrary_epg6p")

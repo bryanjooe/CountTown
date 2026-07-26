@@ -84,6 +84,7 @@ func shoot() -> void:
 		bullet.target = target
 		bullet.damage = lvlDamage[level]
 		$AnimationPlayer.play("recoil")
+		$ShootSound.play()
 
 func select_target() -> Node2D:
 	return null

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://h7kmjv1b3h3w" path="res://assets/turrets/heat.png" id="2_cb83u"]
 [ext_resource type="PackedScene" uid="uid://bxq3reu6p6rxo" path="res://scenes/bullets/battery.tscn" id="2_rjlg0"]
 [ext_resource type="Texture2D" uid="uid://clxkb100i68lm" path="res://assets/uiBorder.png" id="4_2jl4c"]
+[ext_resource type="AudioStream" uid="uid://equpmbgmd2wh" path="res://assets/sfx/heatblast.wav" id="4_r0wwx"]
 [ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="5_r0wwx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0wwx"]
@@ -168,6 +169,10 @@ offset = Vector2(4, -1)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=414944908]
 wait_time = 2.0
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1459757866]
+stream = ExtResource("4_r0wwx")
+volume_db = -9.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=855937142]
 libraries/ = SubResource("AnimationLibrary_epg6p")

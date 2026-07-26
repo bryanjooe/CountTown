@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://gs84a1sicp04" path="res://scenes/explosion.tscn" id="2_ra4qs"]
 [ext_resource type="Texture2D" uid="uid://d3211mo67lel6" path="res://assets/clocks/clock.png" id="3_qdhke"]
 [ext_resource type="Texture2D" uid="uid://bkmsh5tk7oa8i" path="res://assets/clocks/alarmclock.png" id="3_ra4qs"]
+[ext_resource type="AudioStream" uid="uid://qm0hdshh2vgk" path="res://assets/sfx/hitHurt.wav" id="4_qdhke"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6q22u"]
 atlas = ExtResource("3_ra4qs")
@@ -114,6 +115,10 @@ debug_color = Color(0, 0.6, 0.69803923, 0)
 [node name="Timer" type="Timer" parent="." unique_id=670371093]
 wait_time = 10.0
 autostart = true
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=68239972]
+stream = ExtResource("4_qdhke")
+volume_db = -7.135
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=470841499]
 libraries/ = SubResource("AnimationLibrary_2ddco")
