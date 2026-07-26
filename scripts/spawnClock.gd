@@ -20,9 +20,9 @@ extends Path2D
 
 @export_group("Budget Controls")
 ## Budget for Level 1, Wave 1
-@export var min_wave_budget: float = 1.5
-## Maximum baseline budget on Level 30, Wave 12
-@export var max_wave_budget: float = 25.0
+@export var min_wave_budget: float = 2.0
+## Maximum baseline budget on Level 30, Wave 12 (Increased for higher difficulty)
+@export var max_wave_budget: float = 45.0
 ## Percentage budget increase per wave past wave 12 in Endless Mode
 @export_range(0.05, 0.5) var endless_budget_growth: float = 0.12
 
@@ -65,19 +65,21 @@ func generate_wave_data() -> Array:
 	var generated_waves: Array = []
 	var wave_target_count = generated_wave_count
 	
-	# Overall level progression (0.0 at Level 1, 1.0 at Level 30)
 	var linear_level_progress: float = float(current_level_index - 1) / float(max(1, total_levels - 1))
-	var curved_level_progress: float = pow(linear_level_progress, 1.8)
+	# Less aggressive curve than before (1.4 instead of 1.8) so mid-game difficulty catches up faster
+	var curved_level_progress: float = pow(linear_level_progress, 1.4)
 	
-	# Determine highest unlocked enemy type
+	# Determine highest unlocked enemy type (Unlocks all enemies by halfway through the campaign)
 	var max_allowed_turret: int = available_scenes.size() - 1
 	if not endless_mode:
 		if current_level_index <= 3:
 			max_allowed_turret = 0
-		elif current_level_index <= 7:
+		elif current_level_index <= 5:
 			max_allowed_turret = mini(1, available_scenes.size() - 1)
 		else:
-			max_allowed_turret = mini(int(linear_level_progress * available_scenes.size()), available_scenes.size() - 1)
+			# Progress reaches 1.0 around level 15-18, allowing max tier enemies earlier
+			var unlock_progress = clampf(linear_level_progress * 2.0, 0.0, 1.0)
+			max_allowed_turret = mini(int(unlock_progress * available_scenes.size()), available_scenes.size() - 1)
 
 	for i in range(wave_target_count):
 		_generate_single_wave(generated_waves, i, wave_target_count, curved_level_progress, max_allowed_turret)
@@ -89,14 +91,18 @@ func _generate_single_wave(out_waves: Array, wave_idx: int, total_wave_count: in
 	var wave_progress: float = float(wave_idx) / float(max(1, total_wave_count - 1))
 	var total_progress: float = clampf((curved_level_prog * 0.7) + (wave_progress * 0.3), 0.0, 1.0)
 	
-	# Rest delays
+	# Calculate minimum enemy tier based on progress to phase out Level 0 enemies
+	var min_turret: int = 0
+	if total_progress > 0.4:
+		min_turret = mini(max(0, max_turret - 2), max_turret)
+	if total_progress > 0.75:
+		min_turret = mini(max(0, max_turret - 1), max_turret)
+	
 	var wave_break_time: float = lerp(early_wave_break, late_wave_break, total_progress)
 	wave_break_time = snappedf(wave_break_time * randf_range(0.9, 1.1), 0.5)
 	
-	# Calculate budget
 	var wave_budget: float = lerp(min_wave_budget, max_wave_budget, total_progress)
 	
-	# Apply Endless Mode multiplier if wave index exceeds initial count
 	if endless_mode and wave_idx >= generated_wave_count:
 		var extra_waves = wave_idx - generated_wave_count + 1
 		wave_budget = max_wave_budget * pow(1.0 + endless_budget_growth, extra_waves)
@@ -104,33 +110,34 @@ func _generate_single_wave(out_waves: Array, wave_idx: int, total_wave_count: in
 	var variance: float = 0.05 if (current_level_index <= 5 and not endless_mode) else 0.15
 	wave_budget *= randf_range(1.0 - variance, 1.0 + variance)
 	
-	# Archetype Selection
 	var archetype: WaveArchetype = _pick_archetype(total_progress)
 	if current_level_index <= 3 and not endless_mode and archetype == WaveArchetype.ELITE:
 		archetype = WaveArchetype.STANDARD
 	
-	_build_mixed_wave_steps(out_waves, archetype, wave_budget, total_progress, max_turret, wave_break_time)
+	_build_mixed_wave_steps(out_waves, archetype, wave_budget, total_progress, max_turret, min_turret, wave_break_time)
 
 
-func _build_mixed_wave_steps(out_waves: Array, archetype: WaveArchetype, budget: float, progress: float, max_turret: int, final_break: float) -> void:
+func _build_mixed_wave_steps(out_waves: Array, archetype: WaveArchetype, budget: float, progress: float, max_turret: int, min_turret: int, final_break: float) -> void:
 	var speed_multiplier: float = 1.8 if (current_level_index <= 5 and not endless_mode) else 1.0
 	
 	match archetype:
 		WaveArchetype.SWARM:
-			var cheap_turret: int = randi_range(0, mini(1, max_turret))
+			# Swarms are slightly weaker units, but still respect the floor
+			var cheap_turret: int = randi_range(min_turret, mini(min_turret + 1, max_turret))
 			var cheap_weight: float = DIFFICULTY_WEIGHTS[cheap_turret]
 			
 			var swarm_count: int = max(2, int((budget * 0.8) / cheap_weight))
 			out_waves.append([cheap_turret, swarm_count, randf_range(0.6, 1.2) * speed_multiplier, 1.0])
 			
-			var lead_turret: int = randi_range(0, max_turret)
+			var lead_turret: int = max_turret # Swarm anchor is always highest available
 			var lead_weight: float = DIFFICULTY_WEIGHTS[lead_turret]
 			var lead_count: int = max(1, int((budget * 0.2) / lead_weight))
 			out_waves.append([lead_turret, lead_count, 1.2 * speed_multiplier, final_break])
 
 		WaveArchetype.MIXED:
-			var turret_a: int = randi_range(0, max_turret)
-			var turret_b: int = randi_range(0, turret_a)
+			# A is the heavy unit, B is the escort
+			var turret_a: int = randi_range(max(min_turret, max_turret - 1), max_turret)
+			var turret_b: int = randi_range(min_turret, max(min_turret, turret_a - 1))
 			
 			var count_a: int = max(1, int((budget * 0.5) / DIFFICULTY_WEIGHTS[turret_a]))
 			var count_b: int = max(1, int((budget * 0.5) / DIFFICULTY_WEIGHTS[turret_b]))
@@ -140,16 +147,16 @@ func _build_mixed_wave_steps(out_waves: Array, archetype: WaveArchetype, budget:
 
 		WaveArchetype.ELITE:
 			var elite_turret: int = max_turret
-			var trash_turret: int = 0
+			var trash_turret: int = min_turret # Escorts scale up too
 			
-			var elite_count: int = max(1, int((budget * 0.65) / DIFFICULTY_WEIGHTS[elite_turret]))
-			var trash_count: int = max(1, int((budget * 0.35) / DIFFICULTY_WEIGHTS[trash_turret]))
+			var elite_count: int = max(1, int((budget * 0.7) / DIFFICULTY_WEIGHTS[elite_turret]))
+			var trash_count: int = max(1, int((budget * 0.3) / DIFFICULTY_WEIGHTS[trash_turret]))
 			
 			out_waves.append([trash_turret, trash_count, 0.8 * speed_multiplier, 1.0])
 			out_waves.append([elite_turret, elite_count, 2.0 * speed_multiplier, final_break])
 
 		WaveArchetype.STANDARD:
-			var primary_turret: int = randi_range(0, max_turret)
+			var primary_turret: int = randi_range(max(min_turret, max_turret - 1), max_turret)
 			var count_p: int = max(1, int(budget / DIFFICULTY_WEIGHTS[primary_turret]))
 			
 			out_waves.append([primary_turret, count_p, 1.0 * speed_multiplier, final_break])
@@ -162,9 +169,9 @@ func _pick_archetype(progress: float) -> WaveArchetype:
 		elif roll < 0.85: return WaveArchetype.STANDARD
 		else: return WaveArchetype.MIXED
 	else:
-		if roll < 0.20: return WaveArchetype.SWARM
-		elif roll < 0.50: return WaveArchetype.MIXED
-		elif roll < 0.75: return WaveArchetype.STANDARD
+		if roll < 0.15: return WaveArchetype.SWARM
+		elif roll < 0.55: return WaveArchetype.MIXED
+		elif roll < 0.70: return WaveArchetype.STANDARD
 		else: return WaveArchetype.ELITE
 
 
@@ -200,7 +207,6 @@ func spawn_loop() -> void:
 	_endless_wave_counter = 0
 
 	while true:
-		# If queue is low in endless mode, keep generating extra waves endlessly
 		if endless_mode and spawn_sequence.size() < 3:
 			_generate_and_append_endless_wave()
 
@@ -212,7 +218,6 @@ func spawn_loop() -> void:
 		skip_requested = false
 		
 		current_wave += 1
-		print("Starting Wave Step: ", current_wave, " | Steps Remaining in Queue: ", remaining_waves)
 		
 		if not step:
 			continue
@@ -242,7 +247,6 @@ func _generate_and_append_endless_wave() -> void:
 	var wave_data: Array = []
 	var max_turret = available_scenes.size() - 1
 	
-	# Generate next wave using endless scaling logic
 	_generate_single_wave(
 		wave_data, 
 		generated_wave_count + _endless_wave_counter, 
@@ -251,7 +255,6 @@ func _generate_and_append_endless_wave() -> void:
 		max_turret
 	)
 	
-	# Convert and append to active spawn sequence
 	var new_steps = convert_data_to_spawn_steps(wave_data)
 	spawn_sequence.append_array(new_steps)
 

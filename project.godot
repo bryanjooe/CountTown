@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CountTown"
-run/main_scene="uid://cle014qlmofxk"
+run/main_scene="uid://d1e2sl8y60nct"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

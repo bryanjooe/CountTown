@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://d1e2sl8y60nct"]
+
+[ext_resource type="FontFile" uid="uid://b08f8ra2kac1i" path="res://assets/KiwiSoda.ttf" id="1_3d1i7"]
+[ext_resource type="Script" uid="uid://b1bk6ldevvhmj" path="res://scripts/button.gd" id="2_48ign"]
+
+[node name="MainMenu" type="ColorRect" unique_id=239868051]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09019608, 0.16470589, 0.22745098, 1)
+
+[node name="RemainingWave" type="Label" parent="." unique_id=1494479232]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -173.5
+offset_top = 34.0
+offset_right = 173.5
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("1_3d1i7")
+theme_override_font_sizes/font_size = 73
+text = "Count Town"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Label" parent="." unique_id=438118913]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -154.0
+offset_top = 125.0
+offset_right = 154.0
+offset_bottom = 191.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("1_3d1i7")
+theme_override_font_sizes/font_size = 50
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_48ign")
+
+[node name="Endless" type="Label" parent="." unique_id=305691858]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -154.0
+offset_top = 188.0
+offset_right = 154.0
+offset_bottom = 254.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("1_3d1i7")
+theme_override_font_sizes/font_size = 44
+text = "Endless"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_48ign")
+
+[node name="Endless2" type="Label" parent="." unique_id=1370535628]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -154.0
+offset_top = 252.0
+offset_right = 154.0
+offset_bottom = 318.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("1_3d1i7")
+theme_override_font_sizes/font_size = 44
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_48ign")
+is_exit_button = true

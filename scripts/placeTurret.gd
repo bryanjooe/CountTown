@@ -37,8 +37,8 @@ func deselect_turret() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if selected_turret_scene_id != -1 and is_mouse_over_terrain_set(target_terrain_set) and selected_turret_price<=Global.money:
-				Global.money -= selected_turret_price
+			if selected_turret_scene_id != -1 and is_mouse_over_terrain_set(target_terrain_set) and selected_turret_price <= Global.money:
+				# Call place_turret directly; money is now deducted inside place_turret() if valid
 				place_turret()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			deselect_turret()
@@ -60,9 +60,13 @@ func place_turret() -> void:
 	var global_mouse_pos = get_global_mouse_position()
 	var tile_coords = ground_layer.local_to_map(ground_layer.to_local(global_mouse_pos))
 	
+	# Prevent placement if a turret already exists on this tile
 	if turret_layer.get_cell_source_id(tile_coords) != -1:
 		return
-	
+
+	# Deduct money only when placement is confirmed
+	Global.money -= selected_turret_price
+
 	turret_layer.set_cell(
 		tile_coords,
 		turret_source_id,
@@ -94,12 +98,8 @@ func place_ghost() -> void:
 		var ghost_node = ghost_turret_layer.get_child(ghost_turret_layer.get_child_count() - 1)
 		ghost_node.isactive = false
 
-
 func _on_playable_mouse_entered() -> void:
 	mouseplayable = true
-	pass
-
 
 func _on_playable_mouse_exited() -> void:
 	mouseplayable = false
-	pass

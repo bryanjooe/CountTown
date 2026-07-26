@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://doeckavtqhuvl" path="res://assets/tileset.png" id="2_yhrca"]
 [ext_resource type="PackedScene" uid="uid://dtjg0f1fmvbq8" path="res://scenes/crack.tscn" id="3_4eecq"]
 [ext_resource type="Script" uid="uid://bo34d41f1twbc" path="res://scripts/spawnClock.gd" id="4_b3p8y"]
-[ext_resource type="PackedScene" uid="uid://d4mwn5j84g8ha" path="res://scenes/levels/level4.tscn" id="5_4eecq"]
+[ext_resource type="PackedScene" uid="uid://ctgbobn6kcdsc" path="res://scenes/levels/level3.tscn" id="5_4eecq"]
 [ext_resource type="PackedScene" uid="uid://3dv2gyrgrm33" path="res://scenes/clocks/digitalClock.tscn" id="5_bxuut"]
 [ext_resource type="Script" uid="uid://b2kajsv0ptbpk" path="res://scripts/spawn_wave.gd" id="6_g04qb"]
 [ext_resource type="PackedScene" uid="uid://n3eumujw65q6" path="res://scenes/clocks/clock.tscn" id="6_yhrca"]
